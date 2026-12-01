@@ -1,7 +1,7 @@
 {
-  "name": "Quiz tàu",
-  "short_name": "Quiz tàu",
-  "description": "Ôn rule, kỹ thuật tàu và tiếng Anh bảo hành",
+  "name": "Hoa Tiêu – Tự học kỹ thuật tàu",
+  "short_name": "Hoa Tiêu",
+  "description": "Ôn kỹ thuật tàu, đọc manual, tiếng Anh bảo hành",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

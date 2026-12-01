@@ -1,5 +1,5 @@
-/* Quiz tàu – chạy offline. Đổi số phiên bản khi cập nhật index.html để máy tải bản mới */
-const V = 'qt-shell-v43';
+/* Hoa Tiêu – chạy offline. Đổi số phiên bản khi cập nhật index.html để máy tải bản mới */
+const V = 'qt-shell-v45';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com)\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     // trang chính: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
     if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
-      e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put('./index.html', cp)); return r; })
+      e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; const cp = r.clone(); caches.open(V).then(c => c.put('./index.html', cp)); return r; })
         .catch(() => caches.match('./index.html')));
       return;
     }
